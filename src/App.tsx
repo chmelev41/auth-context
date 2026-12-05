@@ -1,23 +1,43 @@
 import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './AuthContext';
-import Header from './Header';
-import LoginForm from './LoginForm';
-import Sidebar from './Sidebar';
+import Navbar from './components/Navbar';
+import PrivateRoute from './components/PrivateRoute';
+import Home from './pages/Home';
+import Products from './pages/Products';
+import ProductDetail from './pages/ProductDetail';
+import Login from './pages/Login';
+import NotFound from './pages/NotFound';
 import './App.css';
 
 const App: React.FC = () => {
   return (
     <AuthProvider>
-      <div className="App">
-        <Header />
-        <div style={{ display: 'flex' }}>
-          <Sidebar />
-          <main style={{ padding: '20px' }}>
-            <h1>Главная страница</h1>
-            <LoginForm />
-          </main>
+      <BrowserRouter>
+        <Navbar />
+        <div style={{ padding: '20px' }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:id" element={<ProductDetail />} />
+            <Route path="/login" element={<Login />} />
+            
+            <Route 
+              path="/profile" 
+              element={
+                <PrivateRoute>
+                  <div>
+                    <h1>Профиль</h1>
+                    <p>Это защищенная страница. Доступна только авторизованным.</p>
+                  </div>
+                </PrivateRoute>
+              } 
+            />
+            
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </div>
-      </div>
+      </BrowserRouter>
     </AuthProvider>
   );
 };
